@@ -1,0 +1,86 @@
+[hidden]{display:none!important}
+#bulkPanel{background:white;border:1px solid #dce8df;border-radius:15px;padding:18px}
+#bulkPanel summary{font-size:18px;padding:6px 0}
+#bulkYear{font-weight:600;color:#006b43}
+#bulkFields{margin:16px 0;padding:0;border:0;min-width:0}
+#bulkFields h3{font-size:16px;margin:18px 0 8px}
+#bulkClasses,#bulkSubjects{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+#bulkFields label{display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer}
+#bulkFields label:has(input){padding:6px 10px;border-radius:9px;border:1px solid #dce8df}
+#bulkFields label:has(:checked){background:#eaf4ec;border-color:#78a98e}
+#bulkPanel input[type=checkbox]{flex:none;width:20px;height:20px;min-height:0;padding:0;accent-color:var(--accent,#006b43)}
+#bulkFields select{max-width:100%;width:100%;margin-top:4px}
+#bulkFields #bulkScope{width:auto;max-width:72%}
+#bulkRows{max-height:330px;overflow:auto}
+#bulkRows p{border-bottom:1px solid #e1eae5;padding:9px 0}
+#bulkPanel button{margin-top:12px}
+#bulkPanel #applyBulk{color:white;background:var(--accent,#006b43)}
+#assignments{padding:18px;background:white;border-radius:15px;border:1px solid #dce8df}
+#assignments summary{font-size:18px;padding:6px 0}
+#assignYear{font-weight:600;color:#006b43}
+#assignFields{margin:14px 0;padding:0;min-width:0;border:0;display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+#assignFields>label{min-width:0;flex:1 1 210px}
+#assignClass,#assignDept,#assignSearch{width:100%;display:block;margin-top:5px}
+#assignList label:has(input:disabled){background:#f2f5f4;border-color:#d9e4df;cursor:default;color:#536960}
+#assignList{width:100%;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+#assignList label{display:flex;align-items:center;gap:10px;font-weight:500;padding:10px;min-height:48px;border:1px solid #dce8df;border-radius:9px;cursor:pointer}
+#assignList label:has(:checked){background:#eaf4ec;border-color:#78a98e}
+#assignList input[type=checkbox]{flex:none;min-height:0;width:20px;height:20px;margin:0;padding:0;accent-color:var(--accent,#006b43)}
+#assignmentTotals{align-self:center;margin-right:auto}
+#assignList>div{min-width:0}
+#assignList select{width:100%;margin-top:5px;font-size:16px}
+#assignList select:disabled{opacity:1;background:#f2f5f4;color:#536960}
+#assignList label:has(input:checked:not(:disabled)){background:#eaf4ec;border-color:#78a98e}
+#assignments #saveAssignments{background:var(--accent,#006b43);color:white}
+#assignStatus{margin:10px 0}
+#subjectsPanel button{border-radius:9px;padding:10px 14px;background:#eaf4ec}
+#subjectsPanel #saveSubject{background:var(--accent,#006b43);color:white}
+#subjectForm,#subjectList>div{background:white;border:1px solid #dce8df;border-radius:14px;padding:16px;margin-top:12px}
+#subjectFields,.subjectTools,#subjectList>div{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+#subjectFields{padding:0;margin:0;border:none;min-width:0}
+#subjectFields label,.subjectTools input{flex:1 1 180px;min-width:0}
+#subjectFields label:first-child{flex-grow:2}
+#subjectsPanel input,#subjectsPanel select{font:16px "Segoe UI",sans-serif;border:1px solid #a4bdb1;border-radius:9px;padding:11px;min-height:46px;background:white;color:#163b30}
+#subjectFields input{display:block;width:100%;margin-top:6px}
+#subjectsPanel input:focus{outline:3px solid #348466;outline-offset:2px}
+#subjectCode{text-transform:uppercase}
+#subjectForm p,#subjectCount{font-size:14px;margin-top:12px}
+.subjectTools{margin-top:20px}
+#subjectList>div{align-items:center;justify-content:space-between}
+#subjectList span{display:block;color:#52665f;font-size:14px}
+#subjectList button+button{margin-left:6px}
+#cataloguePanel button{border-radius:9px;background:#eaf4ec;padding:8px 14px}
+#cataloguePanel button[aria-pressed=true],#cataloguePanel #saveCatalogue{background:var(--accent,#006b43);color:#fff}
+.catalogueTabs,#catalogueFields{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+#catalogueFields{border:0;min-width:0;padding:0;align-items:flex-end}
+#catalogueFields label{flex:1 1 200px;min-width:0}
+#catalogueFields input,#catalogueFields select{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid #a4bdb1;border-radius:9px;font-size:16px;background:white;color:#163b30;min-height:46px}
+#catalogueFields input:focus{outline:3px solid #348466;outline-offset:2px}
+#catalogueForm,#catalogueList>div{border-radius:15px;background:white;border:1px solid #dce8df;padding:0 16px}
+#catalogueList{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,252px),1fr));gap:14px;align-items:start}
+#catalogueList>div>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e2eae6;padding:6px 0}
+#catalogueList h3{font-size:16px}
+#catalogueList button{background:transparent}
+#renameNote{margin-bottom:15px}
+#periods{margin:0 0 24px;padding:0 0 18px;border:0;border-bottom:1px solid #dce8df}
+#periods summary{font-size:18px;padding:10px 0}
+#periodFields{border:0;margin:16px 0;padding:0;min-width:0}
+#currentPeriod{background:#eaf4ec;border-radius:10px;padding:12px;color:#163b30}
+.periodRow{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:10px 0 16px}
+.periodRow label,.periodRow input{flex:1 1 160px;min-width:0}
+.periodRow select,.periodRow input{background:white;color:#163b30;font:16px "Segoe UI",sans-serif;padding:12px;border-radius:8px;border:1px solid #a4bdb1;min-height:46px}
+.periodRow input:focus,.periodRow select:focus{outline:3px solid #348466;outline-offset:2px}
+.periodRow select{display:block;width:100%;margin-top:6px}
+#periods #activatePeriod{color:white;background:var(--accent,#006b43)}
+#periodMessage{margin-bottom:10px}
+#signed #sidebar{background:var(--sidebar,#004d32)}
+#signed #saveSchool,#signed #saveBrand{background:var(--accent,#006b43);color:white}
+#signed .counts strong{color:var(--accent,#006b43)}
+#branding summary{font-size:17px;padding:10px 0}
+#brandFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border:none;padding:18px 0;min-width:0;margin:0}
+#brandFields input{width:100%;display:block;font-size:14px;padding:6px 0;cursor:pointer}
+#brandFields input[type=color]{height:55px}
+.imageBox{height:120px;border:1px dashed #a4bdb1;display:grid;place-items:center;margin:8px 0;border-radius:12px;color:#536960}
+.imageBox img{max-width:100%;max-height:110px;object-fit:contain}
+#brandFields #logoEmpty{width:94px;height:94px;font-size:0}
+@media(max-width:680px){#brandFields{grid-template-columns:minmax(0,1fr)}}

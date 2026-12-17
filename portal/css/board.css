@@ -1,0 +1,17 @@
+#boardPanel{min-width:0;max-width:100%;color:#173e30}
+#boardPanel fieldset{border:0;min-width:0;padding:0;margin:0}
+#boardPanel select,#boardPanel input,#boardPanel button{border:1px solid #aac4b6;padding:10px;border-radius:9px;background:white;color:#154633;font:inherit;max-width:100%;min-height:44px}
+#boardPanel label{display:grid;gap:5px;min-width:0;font-weight:600}
+#boardPanel button{background:#006b43;color:white;cursor:pointer}
+#boardPanel button:disabled{opacity:.5;cursor:default}
+#boardPanel details{background:white;border:1px solid #d6e7de;border-radius:12px;padding:14px;margin:14px 0}
+#boardPanel summary{cursor:pointer;font-weight:650}
+.boardTools{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:12px 0}
+.boardTools label{flex:1 1 155px}
+.boardScroll{overflow:auto;max-height:62vh;border:1px solid #d6e7de;border-radius:12px;background:white}
+#boardPanel table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+#boardPanel th,#boardPanel td{text-align:left;white-space:nowrap;padding:12px;border-bottom:1px solid #e5eee9}
+#boardPanel th{position:sticky;top:0;background:#004d32;color:white;z-index:1}
+#boardPanel td:first-child{position:sticky;left:0;background:#f2faf6;white-space:normal;min-width:115px;max-width:180px;overflow-wrap:anywhere}
+#boardPanel small{display:block;color:#446859;margin-top:4px}
+#boardMessage{font-weight:600}

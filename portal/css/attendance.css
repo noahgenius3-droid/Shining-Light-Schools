@@ -1,0 +1,11 @@
+#attFields{padding:0;border:0;margin:0;min-width:0}
+#attendancePanel .summaryHead,#attBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#attRows article{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border:1px solid #d9e6dd;background:white;border-radius:12px;margin:12px 0;padding:14px}
+#attRows article div{flex:2 1 210px}
+#attRows small{display:block;color:#4c6058;margin-top:5px}
+#attRows label{flex:1 1 92px;min-width:0}
+#attFields input,#attRows select{max-width:100%;width:100%;box-sizing:border-box;display:block;min-height:44px;padding:9px;border:1px solid #89aa99;border-radius:9px;font-size:16px;margin-top:5px;background:white;color:#143b2a}
+#attRows select{flex:1 1 170px}
+#attBar{background:#eaf4ec;padding:14px;position:sticky;bottom:0}
+#attNotice,#attMessage{color:#215640}
+#teacherTabs{margin:12px 0}

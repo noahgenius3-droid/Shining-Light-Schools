@@ -1,0 +1,592 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Shining Light Schools · Portal</title>
+<link rel="stylesheet" href="css/login.css?v=94f50f353cf3">
+<link rel="stylesheet" href="css/forms.css?v=fb7ee99c26d5">
+<link rel="stylesheet" href="css/dashboard.css?v=b91369b3ae83">
+<link rel="stylesheet" href="css/registry.css?v=7bc4a75324a2">
+<link rel="stylesheet" href="css/scores.css?v=6cccb27c5db1">
+<link rel="stylesheet" href="css/attendance.css?v=f36d465beb2b">
+<link rel="stylesheet" href="css/review.css?v=3d6ebc538f53">
+<link rel="stylesheet" href="css/base.css?v=d40a01f6596f">
+<link rel="stylesheet" href="css/family.css?v=08725c2c467e">
+<link rel="stylesheet" href="css/board.css?v=75452beded1f">
+<link rel="stylesheet" href="css/reports.css?v=f5e91d9750b2">
+<link rel="stylesheet" href="css/operations.css?v=b9b1769ff40a"></head><body><main id="loginPanel"><div class="campus">
+      <div class="school"><span class="crest"></span>Shining Light Schools</div>
+      <p>Let Thy<br>Light Shine</p>
+    </div>
+<section><div class="panel">
+<span class="label">School portal</span>
+<form id="entry" autocomplete="off">
+<h1>Welcome back</h1>
+<p>Staff rehearsal only. Use a test code and fictional records. Never enter a real school code.</p><div id="feedback" role="status"></div>
+<button class="submit" id="submit" type="submit">Sign in →</button></form>
+</div></section></main>
+<div id="signed" hidden>
+<header><button id="menu" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+<span id="profile"></span><button type="button" id="inboxButton">Inbox</button><button id="logout">Sign out</button></header>
+<div id="shade" hidden aria-hidden="true"></div>
+<nav id="sidebar" aria-label="School navigation"><div class="school"><span id="schoolLogo" class="crest"></span><span id="schoolBrand">Shining Light Schools</span></div>
+<button id="closeNav" type="button" aria-label="Close navigation">× Close menu</button><h3>Workspace</h3><button type="button" id="nav_overview">Overview</button><button type="button" id="nav_alerts">Notifications</button><button type="button" id="nav_calendar">Academic calendar</button><h3>People</h3><button type="button" id="nav_students">Students</button><button type="button" id="nav_teachers">Teachers</button><button type="button" id="nav_parents">Parents</button><h3>Academics</h3><button type="button" id="nav_classes">Classes</button><button type="button" id="nav_subjects">Subjects</button><button type="button" id="nav_attendance">Attendance</button><button type="button" id="nav_review">Class review</button><h3>Results</h3><button type="button" id="nav_scores">Score entry</button><button type="button" id="nav_sheets">Broadsheets</button><button type="button" id="nav_approvals">Approvals</button><button type="button" id="nav_reports">Report cards</button><h3>Administration</h3><button type="button" id="nav_accounts">Accounts</button><button type="button" id="nav_logs">Activity logs</button><button type="button" id="nav_settings">Settings</button></nav>
+
+<div id="familyPanel" hidden>
+
+<div class="familyTop"><div><span class="label">Shining Light Schools</span><h1 id="familyTitle">Published results</h1></div>
+<button id="familyReload" type="button">Refresh</button></div>
+<p role="status" id="familyMessage"></p>
+<fieldset id="familyFields" hidden>
+<div id="familyChildren" aria-label="Linked children"></div>
+<div class="familyBox"><h2 id="familyName"></h2><p id="familyIdentity"></p>
+<label id="familyPicker">Academic session and term<select id="familyPeriod"></select></label></div>
+<div class="familyBox" id="familyResult" hidden>
+<div class="familyTop"><h2 id="familyTerm"></h2><button type="button" id="familyPrint">Print / Save PDF</button></div>
+<div class="familyGrid" id="familyMetrics"></div>
+<div id="familyScores"></div><div id="familyRemarks"></div>
+<details id="familyFull"><summary>View full report card</summary><div id="familyPaper" tabindex="0"></div></details>
+</div></fieldset></div>
+
+<dialog id="opsDialog" aria-labelledby="opsHeading">
+<div class="summaryHead"><h2 id="opsHeading">Notifications</h2><button id="opsClose" type="button">Close</button></div>
+<p id="inboxStatus" role="status"></p>
+<fieldset id="inboxBody" hidden>
+<details id="opsCompose" hidden><summary>New announcement</summary>
+<label>Audience<select id="opsAudience"><option value="STAFF">All staff</option><option value="CLASS_TEACHER">Class teachers</option><option value="SUBJECT_TEACHER">Subject teachers</option><option value="PARENT">Parents</option><option value="STUDENT">Senior students</option><option value="ALL">Everyone</option></select></label>
+<label>Title<input id="opsTitle" maxlength="100"></label><label>Message<textarea rows="4" maxlength="1500" id="opsText"></textarea></label>
+<p>Visible in the portal to the selected audience. Keep individual pupil details out of announcements.</p>
+<button id="opsPost" type="button">Post announcement</button></details>
+<div id="inboxList"></div></fieldset></dialog>
+
+<div id="workspace" class="workspace" role="main">
+<p id="sessionStatus" role="status"></p>
+
+
+<div id="banner"><span class="label" id="group"></span><h1 id="pageTitle" tabindex="-1"></h1><p id="description"></p></div>
+<div id="teacherTabs" hidden><button id="teacherScores" type="button">Score entry</button> <button id="teacherAttendance" type="button">Attendance</button> <button type="button" id="teacherReview">Class review</button> <button type="button" id="teacherBoard">Broadsheets</button> <button type="button" id="teacherReports">Report cards</button> <button type="button" id="teacherApprovals">Approvals</button></div>
+
+<div id="shortcuts">
+<div class="summaryHead"><h2>School overview</h2><button id="refresh">↻ Refresh</button></div>
+<p id="dashboardStatus" role="status"></p>
+<div id="totals" hidden>
+<div class="counts"><div><span>Active students</span><strong id="countStudents"></strong></div><div><span>Active teachers</span><strong id="countTeachers"></strong></div><div><span>Active parents</span><strong id="countParents"></strong></div><div><span>Classes</span><strong id="countClasses"></strong></div></div>
+<div class="progressBox">
+<h2>Result submissions</h2><p id="period"></p>
+<progress id="progress" aria-label="Subject score sheets submitted" hidden></progress>
+<p id="submissionText"></p>
+<table aria-label="Class enrolment and submitted score sheets"><thead><tr><th scope="col">Class</th><th scope="col">Enrolled</th><th scope="col">Score sheets</th></tr></thead><tbody id="classRows"></tbody></table>
+</div></div>
+<h2>Quick access</h2><div class="cards"><button id="go_calendar" type="button"><strong>Academic calendar <span aria-hidden="true">→</span></strong>Term dates, examinations and submission deadlines.</button><button id="go_students" type="button"><strong>Students <span aria-hidden="true">→</span></strong>Student profiles, admission numbers and enrolment history.</button><button id="go_classes" type="button"><strong>Classes <span aria-hidden="true">→</span></strong>Primary, junior secondary and senior secondary classes.</button><button id="go_approvals" type="button"><strong>Approvals <span aria-hidden="true">→</span></strong>Submitted results, corrections and management decisions.</button><button id="go_reports" type="button"><strong>Report cards <span aria-hidden="true">→</span></strong>Individual and class PDFs, publication and withholding.</button><button id="go_settings" type="button"><strong>Settings <span aria-hidden="true">→</span></strong>School details, grading policies and academic sessions.</button></div></div>
+
+<div id="queuePanel" hidden>
+<div id="scoreList">
+<div class="summaryHead"><h2 id="queueTerm">Score sheets</h2><button type="button" id="queueRefresh">Refresh sheets</button></div>
+<p id="queueDeadline"></p>
+<div id="queueContent" hidden>
+<div class="counts">
+<div><span>Score sheets</span><strong id="queueTotal"></strong></div>
+<div><span>Outstanding</span><strong id="queueOpen"></strong></div>
+<div><span>Submitted</span><strong id="queueDone"></strong></div>
+<div><span>Needs attention</span><strong id="queueIssues"></strong></div>
+</div>
+<div class="periodRow">
+<label id="queueTeacherLabel">Teacher<select id="queueTeacher"></select></label>
+<label>Class<select id="queueClass"></select></label>
+<label>Show<select id="queueFilter"><option value="">All sheets</option><option value="open">Outstanding</option><option value="done">Submitted or approved</option><option value="issues">Needs attention</option><option value="NOT_STARTED">Not started</option><option value="DRAFT">Draft</option><option value="REOPENED">Reopened</option></select></label>
+</div>
+<div class="periodRow"><label>Subject<input id="queueSearch" type="search" placeholder="Search subjects"></label></div>
+</div>
+<p id="queueMessage" role="status"></p>
+<div id="queueCards"></div></div>
+<div id="scoreEditor" hidden>
+<div class="summaryHead"><button type="button" id="scoreBack">← All sheets</button><button type="button" id="scoreReload">Reload sheet</button></div>
+<h2 id="scoreTitle"></h2>
+<p id="scoreMeta"></p>
+<p id="scoreNotice"></p>
+<fieldset id="scoreControls" disabled>
+<details id="scoreExcel">
+<summary>Excel score entry</summary>
+<p>Download this roster, fill in CA and exam marks and keep the other columns unchanged. Blank cells leave existing marks in place. Clear a mark manually if needed. Keep the workbook private.</p>
+<button type="button" id="scoreDownload">Download Excel roster</button>
+<div class="periodRow"><label>Completed workbook<input id="scoreFile" type="file" accept=".xlsx"></label></div>
+<button type="button" id="scorePreview">Preview upload</button>
+<div id="scoreImport" hidden><pre id="scoreChanges"></pre><button type="button" id="scoreApply">Apply to editor</button></div>
+</details>
+<div id="scoreRows"></div>
+<div id="scoreBar">
+<strong id="scoreProgress"></strong>
+<div id="scoreActions"><button type="button" id="scoreDraft">Save draft</button> <button type="button" id="scoreSubmit">Submit and lock</button></div>
+</div>
+<div id="scoreAdmin" hidden>
+<label>Reason for correction<textarea maxlength="300" id="scoreReason" rows="3"></textarea></label>
+<button type="button" id="scoreReopen">Reopen for correction</button>
+</div>
+</fieldset>
+<p id="scoreStatus" role="status"></p>
+<details id="scoreHistory"><summary>Submission and correction history</summary><div id="scoreLog"></div></details>
+</div>
+</div>
+
+<div id="attendancePanel" hidden>
+<div class="summaryHead"><h2 id="attPeriod">Attendance register</h2><button type="button" id="attReload">Reload</button></div>
+<fieldset id="attFields" disabled>
+<div class="periodRow">
+<label>Class<select id="attClass"></select></label>
+<label>Attendance method<select id="attMode"><option value="DAILY">Daily register</option><option value="MANUAL">Manual term totals</option></select></label>
+<label id="attDayLabel">School day<input type="date" id="attDay"></label>
+</div>
+<p id="attNotice"></p>
+<div id="attManual" hidden>
+<p>Enter totals for the entire term. Manual totals replace daily totals. Saved daily registers remain available.</p>
+<label>Reason for manual totals<input id="attReason" maxlength="250"></label>
+</div>
+<button type="button" id="attAll">Mark unrecorded pupils present</button>
+<div id="attRows"></div>
+<div id="attBar"><strong id="attCounts"></strong><button type="button" id="attSave">Save register</button></div>
+</fieldset>
+<p id="attMessage" role="status"></p>
+</div>
+
+<div id="reviewPanel" hidden>
+<div class="summaryHead"><h2 id="reviewPeriod">Class review</h2><button id="reviewReload" type="button">Reload</button></div>
+<p id="reviewMessage" role="status"></p>
+<div id="reviewOverview" hidden>
+<div class="periodRow"><label>Class<select id="reviewClass"></select></label>
+<label>Show<select id="reviewFilter"><option value="">All pupils</option><option value="missing">Needs attention</option><option value="complete">Checks complete</option><option value="locked">Locked</option></select></label>
+<label>Search<input id="reviewSearch" type="search" placeholder="Name or admission number"></label></div>
+<div class="counts">
+<div><span>Enrolled</span><strong id="reviewTotal"></strong></div>
+<div><span>Checks complete</span><strong id="reviewDone"></strong></div>
+<div><span>Missing remarks</span><strong id="reviewRemarks"></strong></div>
+<div><span>Outstanding sheets</span><strong id="reviewPending"></strong></div>
+</div>
+<p id="reviewSubjects"></p>
+<p>Checks cover attendance, submitted scores, conduct, physical development and the teacher’s remark. Sports and clubs are optional.</p>
+<div id="reviewList"></div>
+</div>
+<div id="reviewStudent" hidden>
+<button type="button" id="reviewBack">← Class overview</button>
+<h2 id="reviewName"></h2>
+<p id="reviewProgress"></p><p id="reviewAttendance"></p>
+<fieldset id="reviewFields" disabled>
+<details open><summary>Conduct and affective assessment</summary>
+<div class="periodRow">
+<label>Green marks<input type="number" min="0" id="crGreen"></label>
+<label>Red marks<input type="number" min="0" id="crRed"></label>
+<label>Cleanliness<select id="crClean"><option value="">Not assessed</option><option>Excellent</option><option>Very good</option><option>Good</option><option>Fair</option><option>Needs improvement</option></select></label>
+</div>
+<div class="periodRow"><label>Exemplary deeds<textarea id="crDeeds" maxlength="500"></textarea></label>
+<label>Misconduct<textarea id="crMisconduct" maxlength="500"></textarea></label></div>
+<div class="periodRow"><label>Conduct comments<textarea id="crComments" maxlength="500"></textarea></label>
+<label>Affective observations<textarea id="crObservations" placeholder="Cooperation, responsibility and self-control" maxlength="500"></textarea></label></div>
+</details>
+<details><summary>Physical development, health and hygiene</summary>
+<div class="periodRow"><label>Starting height (m)<input type="number" id="crHeightStart" step="any" min="0"></label>
+<label>Ending height (m)<input type="number" id="crHeightEnd" step="any" min="0"></label></div>
+<div class="periodRow"><label>Starting weight (kg)<input type="number" id="crWeightStart" step="any" min="0"></label>
+<label>Ending weight (kg)<input type="number" id="crWeightEnd" step="any" min="0"></label></div>
+<div class="periodRow"><label>Days absent due to illness<input type="number" min="0" max="366" id="crIllDays"></label>
+<label>Nature of illness<input id="crIllness" maxlength="250"></label></div>
+</details>
+<details><summary>Sports and other activities</summary>
+<div id="reviewActivityCounts">
+<h3>Sports attendance</h3>
+<div class="periodRow"><label>Sessions held<input id="crSportsHeld" type="number" min="0"></label><label>Present<input id="crSportsPresent" type="number" min="0"></label><label>Punctual<input id="crSportsPunctual" type="number" min="0"></label></div>
+<p id="crSportsAbsent"></p>
+<h3>Other organisational activities</h3>
+<div class="periodRow"><label>Sessions held<input id="crOtherHeld" type="number" min="0"></label><label>Present<input id="crOtherPresent" type="number" min="0"></label><label>Punctual<input id="crOtherPunctual" type="number" min="0"></label></div>
+<p id="crOtherAbsent"></p>
+</div>
+<h3>Sports participation</h3>
+<datalist id="crSportsOptions"><option value="Indoor Games"></option><option value="Ball Games"></option><option value="Combative Games"></option><option value="Track"></option><option value="Jumps"></option><option value="Throws"></option><option value="Swimming"></option><option value="Weight Lifting"></option></datalist>
+<datalist id="crLevels"><option value="Beginner"></option><option value="Intermediate"></option><option value="Advanced"></option></datalist>
+<div id="reviewSports"></div>
+<button type="button" id="reviewAddSport">Add sport</button>
+</details>
+<details><summary>Clubs and youth organisations</summary>
+<div id="reviewClubs"></div>
+<button type="button" id="reviewAddClub">Add organisation</button>
+</details>
+<details open><summary>Class teacher’s remark</summary>
+<p id="reviewAverage"></p>
+<button type="button" id="reviewSuggest">Use suggested remark</button>
+<label>Remark for the report card<textarea id="crRemark" rows="4" maxlength="1000"></textarea></label>
+</details>
+</fieldset>
+<div id="reviewBar"><strong id="reviewState"></strong><button type="button" id="reviewSave">Save pupil record</button></div>
+</div>
+</div>
+
+<section id="boardPanel" hidden>
+
+<div class="summaryHead"><h2 id="boardPeriod">Broadsheets</h2><button type="button" id="boardReload">Reload</button></div>
+<p id="boardMessage" role="status"></p>
+<fieldset id="boardBody" hidden>
+<div class="boardTools"><label>Class<select id="boardClass"></select></label>
+<label>View<select id="boardMode"><option value="term">Current term</option><option value="history">Subject history</option><option value="annual">Annual results</option></select></label>
+<label>Find pupil<input type="search" id="boardFind" placeholder="Name or admission number"></label>
+<button type="button" id="boardCsv">Download CSV</button></div>
+<p id="boardStats"></p>
+<details id="boardRules"><summary id="boardRuleTitle">Ranking and promotion rules</summary>
+<p>Missing marks stay pending. The lowest grade counts as a fail. Positions and grades use unrounded scores. Display precision only changes what you see. Changes apply to this section from the current term.</p>
+<div class="boardTools">
+<label>Rank within<select id="boardScope"><option value="CLASS">Whole class</option><option value="DEPARTMENT">Department</option></select></label>
+<label>Ties<select id="boardTie"><option value="COMPETITION">1, 1, 3</option><option value="DENSE">1, 1, 2</option></select></label>
+<label>Decimal places<input id="boardDecimals" type="number" min="0" max="3"></label>
+<label>Minimum average (%)<input id="boardThreshold" type="number" step="any" min="0" max="100"></label>
+<label>Minimum passes<input id="boardPasses" type="number" min="0" max="100"></label>
+<label>Subject positions<input type="checkbox" id="boardSubject"></label>
+<label>Class positions<input type="checkbox" id="boardOverall"></label>
+<button type="button" id="boardApply">Save section rules</button></div></details>
+<div class="boardScroll" tabindex="0"><table id="boardTable"></table></div>
+<p id="boardHint"></p>
+<button type="button" id="boardSave">Save class results</button>
+<details id="boardDecisions"><summary>Promotion decisions</summary>
+<p id="boardYear"></p>
+<div class="boardTools"><label>Pupil<select id="boardPupil"></select></label>
+<label>Management decision<select id="boardChoice"></select></label>
+<label id="boardDeptLabel">Department<select id="boardDept"></select></label>
+<button type="button" id="boardDecide">Confirm decision</button></div>
+<p id="boardAdvice"></p></details>
+</fieldset></section>
+
+<section id="reportPanel" hidden>
+
+<style id="cardStyle">@page{size:A4 portrait;margin:9mm}
+.slsPaper,.slsPaper *{box-sizing:border-box}
+.slsPaper{position:relative;isolation:isolate;background:white;color:#111;width:190mm;padding:3mm;margin:0 auto;font:10.5px/1.2 Arial,sans-serif;overflow-wrap:anywhere;text-align:left;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.slsPaper+.slsPaper{break-before:page}
+.slsPaper .watermark{position:absolute;top:83mm;left:54mm;width:82mm;opacity:.105;z-index:-1}
+.slsPaper .paperHead,.slsPaper .signers{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center}
+.slsPaper .paperHead img{width:17mm;height:17mm;object-fit:contain}
+.slsPaper .paperHead strong{display:block;font:bold 26px Georgia,serif;letter-spacing:.4px}
+.slsPaper .paperHead{margin-bottom:5px}
+.slsPaper .paperTitle{font-weight:bold;text-align:center;padding:4px;border-block:2px solid #174d39;text-transform:uppercase}
+.slsPaper .line{border-bottom:1px solid #555;padding:3px 1px}
+.slsPaper table{border-collapse:collapse;table-layout:fixed;width:100%;font:inherit;color:inherit;margin:0}
+.slsPaper td,.slsPaper th{border:1px solid #555;padding:2px 3px;text-align:left;white-space:normal;vertical-align:middle;background:transparent;font:inherit}
+.slsPaper th{font-weight:bold;background:#e8efeb}
+.slsPaper tr,.slsPaper .line,.slsPaper .signers{break-inside:avoid}
+.slsPaper .cap{font-size:11px;font-weight:bold;text-transform:uppercase;padding:4px 0 1px;break-after:avoid}
+.slsPaper .matrix td,.slsPaper .matrix th{text-align:center;font-size:9.5px;padding:1.8px 1px}
+.slsPaper .matrix tr>:first-child{width:34mm;text-align:left;font-weight:bold;padding-left:3px}
+.slsPaper .matrix th span{writing-mode:vertical-rl;transform:rotate(180deg);max-height:28mm;display:inline-block}
+.slsPaper .signers{justify-content:space-between;margin-top:8px;border-top:2px solid;padding-top:4px}
+.slsPaper .signers>div{width:32%;min-height:14mm}
+.slsPaper .signers img{display:block;max-width:40mm;height:10mm;object-fit:contain;margin:auto}
+.slsPaper .signers .seal{height:16mm}
+.slsPaper .draft{font-weight:bold;color:#912b1c;text-align:center;margin-bottom:3px}
+</style>
+<div class="summaryHead"><h2 id="reportPeriod">Report cards</h2><button type="button" id="reportRefresh">Reload</button></div>
+<p role="status" id="reportStatus"></p>
+<fieldset id="reportBody" hidden>
+<div class="boardTools"><label>Class<select id="reportClass"></select></label>
+<label>Show<select id="reportFilter"><option value="">All pupils</option><option value="SUBMITTED">Awaiting approval</option><option value="APPROVED">Approved</option><option value="PUBLISHED">Published</option><option value="WITHHELD">Withheld</option><option value="RETURNED">Returned</option></select></label>
+<label>Pupil<select id="reportPupil"></select></label>
+<button type="button" id="reportBatch">Print class / Save PDF</button></div>
+<p id="reportCount"></p>
+<div id="reportDetail" hidden>
+<strong id="reportState"></strong><p id="reportIssues"></p>
+<label id="reportNoteBox">Management comment or reason for correction / withholding<textarea id="reportNote" rows="2" maxlength="1000"></textarea></label>
+<label id="reportSignBox">Your signature image (optional PNG or JPEG, up to 175 KB). Your account name and date will appear on the report.<input id="reportSign" type="file" accept="image/png,image/jpeg"></label>
+<div class="boardTools" id="reportActions"></div>
+<div id="reportPreview" tabindex="0"></div>
+</div></fieldset></section>
+
+<div id="operationsPanel" hidden>
+
+<div class="summaryHead"><h2>Activity and maintenance</h2><button type="button" id="opsReload">Reload</button></div>
+<p role="status" id="opsStatus"></p>
+<fieldset id="opsBody" hidden>
+<details><summary>Database backups and recovery</summary>
+<p id="opsSchedule"></p>
+<p>Copies all four database workbooks into the private Backups folder. Report files, signatures and school assets stored separately in Drive are outside this backup. Monitor available Drive storage.</p>
+<div class="boardTools"><button id="opsBackup" type="button">Back up now</button><button id="opsToggle" type="button">Enable daily backup</button></div>
+<label>Verified backup<select id="opsCopies"></select></label>
+<p>Recovery creates a separate copy for inspection. Live records stay in place.</p>
+<button type="button" id="opsRecover">Create recovery copy</button></details>
+<details><summary>Academic session rollover</summary>
+<p id="opsPlan"></p><p>This backs up the database and activates First Term of the next session. Review teacher and subject assignments for the new year.</p>
+<button id="opsRoll" type="button">Back up and start session</button></details>
+<h3>Recent activity</h3><p>Up to 300 recent events across activity, accounts, sign-ins, approvals, backups and system errors.</p>
+<div class="boardTools"><label>Filter<select id="opsFilter"></select></label><label>Search<input type="search" id="opsFind" placeholder="Action, name or reference"></label></div>
+<div id="opsFeed"></div><button type="button" id="opsMore">Show more</button>
+</fieldset></div>
+
+<div id="alertsPanel" hidden><h2>School inbox</h2><p>Read notifications and post announcements for staff, parents or students.</p><button id="alertsOpen" type="button">Open inbox</button></div>
+
+<div id="registryPanel" hidden>
+<p id="regSession"></p>
+<fieldset id="regControls" disabled>
+<details id="regAdd"><summary id="regTitle">Register</summary>
+<div id="regStudents">
+<div class="periodRow"><label>Surname *<input id="regSurname"></label><label>First name *<input id="regFirst"></label><label>Middle name<input id="regMiddle"></label></div>
+<div class="periodRow"><label>Admission number<input id="regAdmission" placeholder="Generate automatically"></label><label>Class *<select id="regClass"></select></label><label>Department<select id="regDept"></select></label></div>
+<div class="periodRow"><label>Gender<select id="regGender"><option value="">Unspecified</option><option>Female</option><option>Male</option></select></label><label>Date of birth<input id="regBirth" type="date"></label><label>Admission date<input id="regJoined" type="date"></label></div>
+<div class="periodRow"><label>Address<input id="regAddress" maxlength="250"></label></div>
+<p>Senior secondary students receive an account. Younger pupils use a linked parent account.</p>
+</div>
+<div id="regTeachers">
+<div class="periodRow"><label>Teacher account<select id="regTeacherAccount"></select></label><label>Staff number (optional)<input id="regNumber" placeholder="Generate automatically" maxlength="40"></label><label>Employment date<input type="date" id="regEmployment"></label></div>
+<p>Leave the staff number blank to generate one when you save, or enter the teacher’s existing number.</p>
+</div>
+<div id="regParents">
+<div class="periodRow"><label>Parent or guardian<select id="regParentAccount"></select></label><label>Child *<select id="regChild"></select></label><label>Relationship *<input id="regRelationship" placeholder="e.g. Mother"></label></div>
+<p>Choose an existing guardian to link another child. Verify their authority before linking.</p>
+</div>
+<div class="periodRow" id="regIdentity"><label>Full name *<input id="regName"></label><label>Email<input type="email" id="regEmail"></label>
+<label id="regPhoneLabel">Phone *<input type="tel" id="regPhone"></label>
+<label id="regRoleLabel">Initial role<select id="regRole"><option value="CLASS_TEACHER">Class Teacher</option><option value="SUBJECT_TEACHER">Subject Teacher</option></select></label></div>
+<button type="button" id="regSave">Save registration</button>
+<button type="button" id="regCancel" hidden>Cancel edit</button>
+</details>
+<details id="regExcel"><summary>Bulk Excel import</summary>
+<p>Use one worksheet with up to 500 rows. Keep headings unchanged. Enter dates as YYYY-MM-DD and use text for IDs and phone numbers. Leave unused fields blank.</p>
+<p id="regHint"></p>
+<a id="regTemplate" download>Download Excel template</a>
+<div class="periodRow"><label>Completed workbook<input type="file" accept=".xlsx" id="regFile"></label></div>
+<button type="button" id="regPreview">Check and preview</button>
+<div id="regReview" hidden><pre id="regLines"></pre><button type="button" id="regCommit">Import reviewed rows</button></div>
+</details>
+<details id="regDuties"><summary>Teacher and class assignments</summary>
+<div class="periodRow"><label>Assignment<select id="dutyType"><option value="class">Class teacher</option><option value="subject">Subject teacher</option></select></label><label>Teacher<select id="dutyTeacher"></select></label></div>
+<div class="periodRow"><label>Class<select id="dutyClass"></select></label><label id="dutySubjectLabel">Subject<select id="dutySubject"></select></label></div>
+<div class="periodRow"><label>From<input type="date" id="dutyStart"></label><label>Through<input type="date" id="dutyEnd"></label></div>
+<p>Blank dates cover the whole current session. The last day is included.</p>
+<button type="button" id="dutySave">Assign teacher</button>
+<div id="dutyList"></div>
+</details>
+<div class="periodRow"><label>Search register<input id="regSearch" maxlength="150" type="search" placeholder="Name, number or account ID"></label></div>
+</fieldset>
+<p id="regStatus" role="status"></p>
+<button type="button" id="regReload">Reload register</button>
+<div id="regList"></div>
+</div>
+
+<div id="accountsPanel" hidden>
+<details id="roleSettings"><summary>Staff role permissions</summary>
+<p>Changes apply to everyone with the selected role. Each permission can only be enabled within its original scope.</p>
+<div id="permissionList"></div></details>
+<details id="newStaff"><summary>Create staff account</summary>
+<fieldset id="staffForm" disabled>
+<div class="periodRow"><label>Full name<input id="staffName" maxlength="100" autocomplete="off"></label>
+<label>Email (optional)<input id="staffEmail" type="email" maxlength="200" autocomplete="off"></label>
+<label>Initial role<select id="staffRole"><option value="">Choose a role</option>
+<option value="CLASS_TEACHER">Class Teacher</option><option value="SUBJECT_TEACHER">Subject Teacher</option>
+<option value="HEAD_TEACHER">Head Teacher</option><option value="PRINCIPAL">Principal</option></select></label></div>
+<p>The owner can test score entry with an assigned subject teacher’s code. The deployment stays private. No emails will be sent.</p>
+<button type="button" id="createStaff">Create and issue code</button>
+</fieldset></details>
+<p id="staffMessage" role="status"></p>
+<div id="staffSecret" hidden>
+<strong id="staffRecipient"></strong>
+<p>Save this code privately now. It disappears after two minutes or when you leave Accounts. You can issue a replacement later.</p>
+<code id="staffCode"></code>
+<button type="button" id="dismissCode">Hide code</button>
+</div>
+<fieldset id="accountFilters" disabled class="periodRow">
+<label>Search<input type="search" autocomplete="off" id="accountSearch" placeholder="Name or account ID"></label>
+<label>Role<select id="accountRole"></select></label>
+<label>Status<select id="accountStatus"></select></label>
+</fieldset>
+<button type="button" id="reloadAccounts">Reload accounts</button>
+<p id="accountCount" role="status"></p>
+<div id="accountList"></div>
+<div id="accountPages" hidden><button type="button" id="previousAccounts">Previous</button> <button type="button" id="nextAccounts">Next</button></div>
+</div>
+
+<div id="calendarPanel" hidden>
+<div class="periodRow"><label>Academic session and term<select id="calendarTerm"></select></label></div>
+<p>Choosing a term here leaves the current school term unchanged. Leave unconfirmed dates blank.</p>
+<fieldset id="calendarFields" disabled>
+<div class="periodRow"><label>Opening date<input type="date" id="termDate0"></label><label>Closing date<input type="date" id="termDate1"></label></div><div class="periodRow"><label>First exam<input type="date" id="termDate2"></label><label>Last exam<input type="date" id="termDate3"></label></div><div class="periodRow"><label>Score submission deadline<input type="date" id="termDate4"></label><label>Next resumption<input type="date" id="termDate5"></label></div>
+<button type="button" id="saveCalendar">Save dates</button>
+</fieldset>
+<p id="calendarStatus" role="status"></p>
+<button type="button" id="reloadCalendar">Reload calendar</button>
+<details id="eventPanel" hidden><summary>School events and activities</summary>
+<p id="eventStatus" role="status"></p>
+<fieldset id="eventControls" disabled>
+<div id="eventList"></div>
+<div id="eventEditor">
+<div class="periodRow"><label>Event title<input id="eventTitle" maxlength="120" placeholder="e.g. Inter-house sports"></label>
+<label>Category<select id="eventType"></select></label></div>
+<div class="periodRow"><label>Start date<input type="date" id="eventStart"></label>
+<label>End date (optional for one day)<input type="date" id="eventEnd"></label></div>
+<button type="button" id="saveEvent">Add event</button>
+<button type="button" id="cancelEvent">Clear form</button>
+</div></fieldset>
+<button type="button" id="reloadEvents">Reload events</button>
+</details>
+</div>
+
+<div id="settingsPanel" hidden>
+<details id="periods"><summary>Academic sessions and terms</summary>
+<p id="currentPeriod"></p>
+<fieldset id="periodFields" disabled>
+<label for="newYear">New session</label>
+<div class="periodRow"><input id="newYear" placeholder="2026/2027" maxlength="9" autocomplete="off">
+<button type="button" id="createYear">Create session</button></div>
+<p>Creates First, Second and Third Term. The current term stays unchanged.</p>
+<div class="periodRow"><label>Session<select id="chooseYear"></select></label>
+<label>Term<select id="chooseTerm"></select></label></div>
+<button type="button" id="activatePeriod">Set current term</button>
+</fieldset>
+<p role="status" id="periodMessage"></p>
+<button type="button" id="reloadPeriods">Reload sessions</button>
+</details>
+<details id="grading"><summary>Grading system</summary>
+<label>Applies to<select id="gradeSection"><option value="ALL">Whole school</option><option>Primary</option><option>Junior Secondary</option><option>Senior Secondary</option></select></label>
+<p id="gradeInfo"></p>
+<fieldset id="gradeFields" disabled>
+<p>Each grade starts at its minimum score. Enter scores from highest to lowest, ending at zero. Section rules take priority over whole-school rules.</p>
+<div id="gradeRows"></div>
+<button type="button" id="addGrade">Add grade</button>
+<button type="button" id="defaultGrades">Load A1–F9 defaults</button>
+<label>Test score<input id="gradeScore" type="number" min="0" max="100" step="any" value="75"></label>
+<p id="gradePreview" role="status"></p>
+<h3>Annual calculation</h3>
+<p>CA remains 40 marks and the examination 60. Choose how the three term totals count towards the annual score.</p>
+<label>Calculation method<select id="annualMethod"><option value="EQUAL">Equal average</option><option value="WEIGHTED">Weighted average</option></select></label>
+<div id="annualWeights" hidden>
+<p>Use positive whole percentages adding up to 100.</p>
+<label>Term 1 (%)<input id="weight1" type="number" min="1" max="98" step="1"></label><label>Term 2 (%)<input id="weight2" type="number" min="1" max="98" step="1"></label><label>Term 3 (%)<input id="weight3" type="number" min="1" max="98" step="1"></label>
+</div>
+<h4>Try sample scores</h4>
+<label>Term 1 out of 100<input id="sample1" type="number" min="0" max="100" step="any" value="50"></label><label>Term 2 out of 100<input id="sample2" type="number" min="0" max="100" step="any" value="60"></label><label>Term 3 out of 100<input id="sample3" type="number" min="0" max="100" step="any" value="70"></label>
+<p id="annualPreview" role="status"></p>
+<p>Sample scores are never saved. Saving applies both grading and annual rules to the selected group.</p>
+<button type="button" id="saveGrades">Save grading and annual rules</button>
+</fieldset>
+<p id="gradeStatus" role="status"></p>
+<button type="button" id="reloadGrades">Reload rules</button>
+</details>
+<h2>School profile</h2>
+<p>Both school names are required. Changing the office email leaves the owner’s sign-in unchanged.</p>
+<form id="schoolForm" autocomplete="off">
+<fieldset id="schoolFields" disabled><label>School name<input type="text" id="edit_school_name" maxlength="250" required></label><label>College name<input type="text" id="edit_college_name" maxlength="250" required></label><label>Motto<input type="text" id="edit_motto" maxlength="250" ></label><label>Slogan<input type="text" id="edit_slogan" maxlength="250" ></label><label>School address<input type="text" id="edit_address" maxlength="250" ></label><label>Office phone<input type="tel" id="edit_phone" maxlength="32" ></label><label>School email<input type="email" id="edit_email" maxlength="250" ></label></fieldset>
+<p id="settingsStatus" role="status"></p>
+<div class="actions"><button id="saveSchool" type="submit" disabled>Save changes</button>
+<button id="reloadSchool" type="button">Reload saved details</button></div>
+</form>
+<details id="branding"><summary>Logo, school stamp and colours</summary>
+<p>Upload a PNG or JPEG up to 1 MB each. Use a transparent PNG for the stamp if available. Replacing an image keeps the previous file in private storage.</p>
+<fieldset id="brandFields" disabled>
+<div class="asset">
+<label for="logoFile">School logo</label>
+<div class="imageBox"><img id="logoPreview" hidden alt="logo preview"><span id="logoEmpty">Original crest</span></div>
+<input type="file" id="logoFile" accept="image/png,image/jpeg">
+<button type="button" id="logoReset">Use original crest</button></div><div class="asset">
+<label for="stampFile">School stamp</label>
+<div class="imageBox"><img id="stampPreview" hidden alt="stamp preview"><span id="stampEmpty">No stamp</span></div>
+<input type="file" id="stampFile" accept="image/png,image/jpeg">
+<button type="button" id="stampReset">Clear stamp</button></div>
+<label>Accent colour<input type="color" id="primary"></label>
+<label>Sidebar colour<input type="color" id="secondary"></label>
+<button id="defaults" type="button">Restore green colours</button>
+</fieldset>
+<p id="brandStatus" role="status"></p>
+<div class="actions"><button type="button" disabled id="saveBrand">Save branding</button>
+<button type="button" id="loadBrand">Reload branding</button></div>
+</details></div>
+
+<div id="cataloguePanel" hidden>
+<div class="summaryHead"><h2>Classes and departments</h2><button id="reloadCatalogue">Refresh</button></div>
+<p id="catalogueStatus" role="status"></p>
+<div id="catalogueBody" hidden>
+<div class="catalogueTabs"><button id="showClasses">Classes</button><button id="showDepartments">Departments</button></div>
+<form id="catalogueForm">
+<fieldset id="catalogueFields">
+<label><span id="catalogueLabel">Class name</span><input id="catalogueName" required maxlength="64" autocomplete="off"></label>
+<label id="sectionLabel">Section<select id="catalogueSection"><option>Primary</option><option>Junior Secondary</option><option>Senior Secondary</option></select></label>
+<button id="saveCatalogue" type="submit">Add class</button>
+<button id="cancelCatalogue" type="button" hidden>Cancel</button>
+</fieldset>
+<p id="renameNote" hidden>Names are shared across sessions. Renaming keeps existing assignments linked.</p>
+</form>
+<div id="catalogueList"></div>
+</div></div>
+
+<div id="subjectsPanel" hidden>
+<details id="assignments">
+<summary>Assign subjects to a class</summary>
+<p id="assignYear"></p>
+<p>Tick a subject, then choose Compulsory or Elective. Leave it as Not set if undecided. Shared subjects follow the Whole class setting in every department.</p>
+<fieldset id="assignFields" disabled>
+<label>Class<select id="assignClass"></select></label>
+<label id="assignDeptLabel" hidden>Department<select id="assignDept"></select></label>
+<label>Find a subject<input id="assignSearch" type="search" placeholder="Name or code"></label>
+<div id="assignList"></div>
+<div id="assignmentTotals"><strong id="assignCount"></strong><p id="ruleCount" aria-live="polite"></p></div>
+<button id="saveAssignments" type="button" disabled>Save assignments</button>
+</fieldset>
+<p id="assignStatus" role="status"></p>
+<button id="reloadAssignments" type="button">Reload assignments</button>
+</details>
+<details id="bulkPanel">
+<summary>Assign subjects to multiple classes</summary>
+<p id="bulkYear"></p>
+<p>Choose classes and subjects for this session. Existing assignments keep their rules. Restored subjects recover their previous rules.</p>
+<fieldset id="bulkFields" disabled>
+<label>Apply to<select id="bulkScope"></select></label>
+<h3>1. Choose classes</h3>
+<div id="bulkClasses"></div>
+<h3>2. Choose subjects</h3>
+<div id="bulkSubjects"></div>
+<button type="button" id="previewBulk">Preview assignments</button>
+<div id="bulkReview" hidden>
+<h3 id="bulkTotals"></h3>
+<div id="bulkRows"></div>
+<button type="button" id="applyBulk">Save assignments</button>
+</div>
+</fieldset>
+<p id="bulkStatus" role="status"></p>
+<button type="button" id="reloadBulk">Reload saved data</button>
+</details>
+<div class="summaryHead"><h2>Subject register</h2><button id="refreshSubjects">Refresh</button></div>
+<p id="subjectStatus" role="status"></p>
+<div id="subjectsBody" hidden>
+<form id="subjectForm">
+<fieldset id="subjectFields">
+<label>Subject name<input id="subjectName" maxlength="100" required placeholder="Mathematics"></label>
+<label>Subject code<input id="subjectCode" maxlength="20" required placeholder="MTH" autocapitalize="characters"></label>
+<button type="submit" id="saveSubject">Add subject</button>
+<button type="button" id="cancelSubject" hidden>Cancel</button>
+</fieldset>
+<p>Enter each subject once. Class assignments will be managed separately.</p>
+</form>
+<div class="subjectTools"><input id="subjectSearch" type="search" placeholder="Search by subject or code" aria-label="Search by subject or code">
+<select id="subjectFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option></select></div>
+<p id="subjectCount" aria-live="polite"></p>
+<div id="subjectList"></div>
+</div></div>
+
+<div id="planned" hidden><h2>Coming soon</h2><p>This section is ready for navigation. Its records and controls will be added in a later phase.</p>
+<button id="backHome">← Back to overview</button></div>
+</div></div>
+<script defer src="js/config.js?v=438aa9bf8e0e"></script>
+<script defer src="js/api.js?v=aa27db88bc41"></script>
+<script defer src="js/calculations.js?v=bb27ddfe7233"></script>
+<script defer src="js/state.js?v=d984baa08248"></script>
+<script defer src="modules/branding/controller.js?v=b5130dcfaf01"></script>
+<script defer src="modules/periods/controller.js?v=6e5197116207"></script>
+<script defer src="modules/catalogue/controller.js?v=da894cf76ee7"></script>
+<script defer src="modules/subjects/controller.js?v=d09c5169d454"></script>
+<script defer src="modules/assignments/controller.js?v=4ccb288c7af8"></script>
+<script defer src="modules/bulk/controller.js?v=6e2d0decd884"></script>
+<script defer src="modules/grading/controller.js?v=41bbce6391ee"></script>
+<script defer src="modules/calendar/controller.js?v=63bb823da1b8"></script>
+<script defer src="modules/accounts/controller.js?v=c2c4ad0c7973"></script>
+<script defer src="modules/excel/controller.js?v=602e23cb7bef"></script>
+<script defer src="modules/registry/controller.js?v=be91f1119c64"></script>
+<script defer src="modules/queue/controller.js?v=044338690c27"></script>
+<script defer src="modules/score/controller.js?v=f980fdc7b0b4"></script>
+<script defer src="modules/attendance/controller.js?v=9b3de8d343cf"></script>
+<script defer src="modules/review/controller.js?v=e199f7384399"></script>
+<script defer src="modules/board/controller.js?v=b7042ea9005b"></script>
+<script defer src="modules/reports/controller.js?v=a48e9f28e949"></script>
+<script defer src="modules/family/controller.js?v=8b5c483eb5e6"></script>
+<script defer src="modules/operations/controller.js?v=de0dde7191e5"></script>
+<script defer src="modules/settings/controller.js?v=0c061fb0f91a"></script>
+<script defer src="modules/dashboard/controller.js?v=db6f6da5e2bf"></script>
+<script defer src="js/router.js?v=06fa759a3782"></script>
+<script defer src="js/auth.js?v=fb73e8dae4ea"></script></body></html>
+

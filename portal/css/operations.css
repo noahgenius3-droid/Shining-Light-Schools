@@ -1,0 +1,11 @@
+#operationsPanel,#opsDialog{color:#183e30;overflow-wrap:anywhere}
+#opsDialog{width:min(92%,680px);max-height:85vh;border:1px solid #c4dacc;border-radius:18px;padding:18px;box-sizing:border-box}
+#opsDialog::backdrop{background:#04261988}
+#opsDialog:not([open]){display:none}
+#operationsPanel fieldset,#opsDialog fieldset{min-width:0;margin:0;padding:0;border:0}
+#signed #inboxButton,#opsDialog button,#operationsPanel button{background:#006b43;color:white;border:none;font:inherit;cursor:pointer;padding:10px 14px;border-radius:9px;min-height:40px}
+#operationsPanel details,#opsDialog article,#opsDialog details,#opsFeed article{border:1px solid #d7e7dd;padding:14px;border-radius:12px;margin:12px 0;background:white}
+#operationsPanel summary,#opsDialog summary{cursor:pointer;font-weight:bold}
+#opsDialog input,#opsDialog textarea,#opsDialog select,#operationsPanel input,#operationsPanel select{font:inherit;display:block;width:100%;max-width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #abc6b5;background:white;color:#153d2b;margin:6px 0}
+#opsDialog article p{white-space:pre-wrap}
+#opsDialog small,#opsFeed small{display:block;margin:6px 0;color:#436357}

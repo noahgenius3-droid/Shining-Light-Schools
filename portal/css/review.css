@@ -1,0 +1,15 @@
+#reviewFields{min-width:0;border:0;padding:0;margin:0}
+#reviewPanel .summaryHead,#reviewBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#reviewList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+#reviewList article,#reviewPanel details{background:white;border:1px solid #d5e5db;border-radius:14px;padding:16px}
+#reviewList small{display:block;margin-top:6px;color:#496257}
+#reviewPanel details{margin:12px 0}
+#reviewPanel summary{cursor:pointer;font-weight:bold;color:#12563b}
+#reviewPanel input,#reviewPanel textarea,#reviewPanel select{box-sizing:border-box;display:block;max-width:100%;width:100%;padding:10px;min-height:44px;margin-top:5px;font:16px "Segoe UI",sans-serif;border-radius:9px;border:1px solid #89aa99;color:#143b2a;background:white}
+#reviewPanel textarea{resize:vertical;min-height:98px}
+#reviewPanel .activityRow{padding:14px 0;border-bottom:1px solid #d5e5db}
+#reviewPanel .activityRow button{background:#fff1eb;color:#862619}
+#reviewSuggest{margin-bottom:15px}
+#reviewBar{position:sticky;bottom:0;background:#eaf4ec;border-top:2px solid #87ae94;padding:14px}
+#teacherTabs button{margin-bottom:6px}
+#reviewMessage{color:#154b38;font-weight:600}

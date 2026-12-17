@@ -1,0 +1,31 @@
+#registryPanel fieldset{min-width:0;border:0;padding:0}
+#registryPanel details{background:white;border:1px solid #d5e5db;border-radius:12px;margin:12px 0;padding:16px}
+#registryPanel summary{cursor:pointer;color:#10503b;font-weight:700}
+#registryPanel input{display:block;margin-top:6px;width:100%;box-sizing:border-box}
+#registryPanel [hidden],#accountsPanel [hidden]{display:none!important}
+#regList,#dutyList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:16px 0}
+#registryPanel article{background:#f7faf8;border-left:4px solid #207349;border-radius:8px;padding:16px;overflow-wrap:anywhere}
+#registryPanel article p{margin:7px 0}
+#regStatus{font-weight:600;color:#145037;overflow-wrap:anywhere}
+#regLines{font:inherit;overflow:auto;white-space:pre-wrap;max-height:280px;background:#f3f8f3;padding:12px}
+#regTemplate{color:#006b43;text-decoration:underline}
+#accountList details{margin:12px 0}
+#accountList summary{color:#10503b;cursor:pointer;font-weight:600}
+#accountList details label{display:block;padding:8px 0;font-weight:600}
+#accountList details input{width:auto;min-height:0;margin-right:6px}
+#accountList details small{font-weight:400}
+#roleSettings{margin:0 0 16px}
+#roleSettings summary{cursor:pointer;color:#155338;font-weight:700}
+#permissionList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+#permissionList article{padding:14px;border:1px solid #d7e6da;border-radius:12px;background:white;overflow-wrap:anywhere}
+#permissionList article p{margin:6px 0}
+#queueSearch{display:block;width:100%;box-sizing:border-box;margin-top:6px}
+#queueCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:14px}
+#queueCards article{background:white;border:1px solid #d5e5db;padding:18px;border-radius:14px;overflow-wrap:anywhere}
+#queueCards span{display:inline-block;padding:5px 10px;font-size:13px;font-weight:600;border-radius:18px}
+#queueCards h3{margin:12px 0 5px}
+#queueCards p{margin:6px 0 12px}
+#queueCards progress{display:block;width:100%;margin:8px 0;accent-color:#006b43}
+.sheetLocked{background:#dff4e6;color:#0e593c}
+.sheetOpen{background:#fff3cc;color:#744c00}
+#queueCards .sheetIssue{border-left:3px solid #ba6814;padding-left:9px;margin:10px 0 0;color:#7b4311}

@@ -1,0 +1,20 @@
+#familyPanel{width:92%;max-width:1020px;margin:24px auto;color:#163e30;overflow-wrap:anywhere}
+#familyPanel .familyTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#familyPanel h1{font-size:clamp(25px,4vw,34px);margin:6px 0}
+#familyPanel button,#familyPanel select{font:inherit;min-height:44px;border-radius:10px;border:1px solid #b8cebf;padding:10px 14px;max-width:100%;background:white;color:#154431}
+#familyPanel button{cursor:pointer;font-weight:600}
+#familyPanel button:disabled{cursor:wait}
+#familyPanel #familyPrint,#familyPanel button[aria-pressed=true]{background:#006b43;color:white}
+#familyPanel fieldset{border:0;margin:0;padding:0;min-width:0}
+#familyPanel label{display:grid;gap:6px;font-weight:600}
+#familyChildren{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#familyPanel .familyBox{background:white;border-radius:16px;border:1px solid #d5e4db;padding:clamp(12px,3vw,24px);margin:14px 0}
+#familyPanel .familyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin:18px 0}
+#familyPanel .familyGrid div{padding:12px;background:#f1f8ef;border-radius:10px}
+#familyPanel .familyGrid strong{display:block;font-size:22px}
+#familyScores article{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #dbe7df;padding:12px 0}
+#familyScores small{display:block;color:#465f56;margin-top:4px}
+#familyScores b{flex:none;color:#005834}
+#familyPanel details{margin-top:16px}
+#familyPanel summary{font-weight:bold;cursor:pointer}
+#familyPaper{margin-top:12px;max-height:72vh;overflow:auto}

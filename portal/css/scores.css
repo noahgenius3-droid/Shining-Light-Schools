@@ -1,0 +1,25 @@
+#queuePanel .summaryHead{flex-wrap:wrap}
+#signed[data-teacher=true]{padding-left:0}
+#signed[data-teacher=true] #sidebar,#signed[data-teacher=true] #menu{display:none}
+#scoreControls{margin:0;border:0;padding:0;min-width:0}
+#scoreEditor .summaryHead,#scoreBar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#scoreEditor details,#scoreAdmin{border:1px solid #ccded4;border-radius:12px;padding:15px;background:white;margin:12px 0}
+#scoreEditor summary{cursor:pointer;color:#10503b;font-weight:700}
+#scoreRows article{display:grid;grid-template-columns:minmax(0,2fr) minmax(90px,1fr) minmax(90px,1fr) minmax(0,1.6fr);align-items:center;background:white;border-bottom:1px solid #dbe7e0;gap:14px;padding:14px}
+#scoreRows small,#scoreLog small{display:block;color:#486454;margin-top:4px}
+#scoreRows label{font-weight:600;font-size:14px}
+#scoreRows input,#scoreReason{display:block;box-sizing:border-box;width:100%;padding:10px;margin:5px 0;border:1px solid #91b7a4;border-radius:8px;color:#163b30;font-size:17px}
+#scoreRows input[readonly]{background:#f1f6f2}
+#scoreRows input[aria-invalid=true]{border:2px solid #b92319;background:#fff2ef}
+#scoreRows article>strong{color:#155338}
+#scoreBar{position:sticky;bottom:0;border-top:2px solid #87ae94;background:#eaf4ec;padding:12px;z-index:1}
+#scoreActions{display:flex;gap:8px;flex-wrap:wrap}
+#scoreFile{display:block;max-width:100%;box-sizing:border-box}
+#scoreChanges{white-space:pre-wrap;max-height:280px;overflow:auto;font:inherit}
+#scoreLog article{padding:12px 0;border-bottom:1px solid #dae5de}
+#scoreStatus{font-weight:600}
+@media(max-width:680px){
+#scoreRows article{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:10px 0;border-radius:12px}
+#scoreRows article>div,#scoreRows article>strong{grid-column:1/-1}
+#scoreBar{position:static}
+}

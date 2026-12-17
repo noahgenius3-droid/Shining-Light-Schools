@@ -1,0 +1,9 @@
+#reportPanel{min-width:0;color:#183c31}
+#reportPanel fieldset{min-width:0;margin:0;padding:0;border:0}
+#reportPanel button,#reportPanel select,#reportPanel input,#reportPanel textarea{font:inherit;max-width:100%;padding:10px;border-radius:9px;border:1px solid #b3ccbc;background:white;color:#144b34;min-height:44px;box-sizing:border-box}
+#reportPanel button{background:#006b43;color:white;cursor:pointer}
+#reportPanel button:disabled{opacity:.5}
+#reportPanel textarea{display:block;width:100%}
+#reportPanel label{display:grid;gap:5px;min-width:0;font-weight:600}
+#reportPreview{overflow:auto;max-height:78vh;background:#edf3ef;border:1px solid #bfd6cb;border-radius:10px;margin-top:14px}
+#reportPanel [hidden]{display:none!important}
