@@ -24,6 +24,7 @@ function prepareAdminPages(login={}){
   for(const [key,method,...args] of [
     ['students','ownerRegistry',token,null,{kind:'students',page:0,search:'',includeTeachers:batch}],
     ['teachers','ownerRegistry',token,null,batch?{kind:'students',page:0,search:'',includeTeachers:true}:{kind:'teachers',page:0,search:''}],
+    ['parents','ownerRegistry',token,null,{kind:'parents',page:0,search:''}],
     ['settings','ownerDashboard',token]
   ]){
     const entry={};
@@ -65,11 +66,11 @@ function prepareAdminPages(login={}){
     });
   }
   if(status){
-    status.textContent='Loading Students and Teachers…';
-    const entries=['students','teachers'].map(key=>preparedPages.get(key));
+    status.textContent='Loading Students, Teachers and Parents…';
+    const entries=['students','teachers','parents'].map(key=>preparedPages.get(key));
     Promise.all(entries.map(e=>e.ready)).then(results=>{
       if(epoch!==sessionEpoch||generation!==writeGeneration)return;
-      status.textContent=results.every(Boolean)?'Students and Teachers loaded':'Some registers will load when opened';
+      status.textContent=results.every(Boolean)?'Students, Teachers and Parents loaded':'Some registers will load when opened';
     });
   }
 }
@@ -82,7 +83,7 @@ function forgetRegister(key){
 function scheduleExpiry(key,entry){
   setTimeout(()=>{
     if(preparedPages.get(key)!==entry)return;
-    if(!['students','teachers'].includes(key)){
+    if(!['students','teachers','parents'].includes(key)){
       preparedPages.delete(key);
       const progress=typeof document!=='undefined'&&document.getElementById?.('academicProgress');
       if(progress&&key!=='settings')progress.textContent='';
@@ -91,14 +92,14 @@ function scheduleExpiry(key,entry){
   },preparedLifetime);
 }
 function rememberRegister(key,reply,generation){
-  if(!['students','teachers'].includes(key)||generation!==writeGeneration||pendingWrites.size||!reply?.ok||!reply.view)return;
+  if(!['students','teachers','parents'].includes(key)||generation!==writeGeneration||pendingWrites.size||!reply?.ok||!reply.view)return;
   const entry={at:Date.now(),ready:Promise.resolve(structuredClone(reply))};
   preparedPages.set(key,entry);
   scheduleExpiry(key,entry);
 }
 async function firstVisit(key,load,describe=()=>{}){
   const entry=preparedPages.get(key),epoch=sessionEpoch;
-  if(!['students','teachers'].includes(key))preparedPages.delete(key);
+  if(!['students','teachers','parents'].includes(key))preparedPages.delete(key);
   if(entry){
     const ready=entry.at!==undefined;
     const generation=writeGeneration;
