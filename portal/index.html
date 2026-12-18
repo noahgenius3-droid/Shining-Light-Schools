@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="css/login.css?v=94f50f353cf3">
 <link rel="stylesheet" href="css/forms.css?v=fb7ee99c26d5">
 <link rel="stylesheet" href="css/dashboard.css?v=b91369b3ae83">
-<link rel="stylesheet" href="css/registry.css?v=7bc4a75324a2">
+<link rel="stylesheet" href="css/registry.css?v=3dcac8d52d73">
 <link rel="stylesheet" href="css/scores.css?v=6cccb27c5db1">
 <link rel="stylesheet" href="css/attendance.css?v=f36d465beb2b">
 <link rel="stylesheet" href="css/review.css?v=3d6ebc538f53">
@@ -329,8 +329,8 @@
 <p>Leave the staff number blank to generate one when you save, or enter the teacher’s existing number.</p>
 </div>
 <div id="regParents">
-<div class="periodRow"><label>Parent or guardian<select id="regParentAccount"></select></label><label>Child *<select id="regChild"></select></label><label>Relationship *<input id="regRelationship" placeholder="e.g. Mother"></label></div>
-<p>Choose an existing guardian to link another child. Verify their authority before linking.</p>
+<div class="periodRow"><label>Parent or guardian<select id="regParentAccount"></select></label><label>Relationship *<input id="regRelationship" placeholder="e.g. Mother"></label></div>
+<p>Verify the guardian’s authority for each child. The relationship applies to all selected children.</p><div id="regChild"></div>
 </div>
 <div class="periodRow" id="regIdentity"><label>Full name *<input id="regName"></label><label>Email<input type="email" id="regEmail"></label>
 <label id="regPhoneLabel">Phone *<input type="tel" id="regPhone"></label>
@@ -348,7 +348,7 @@
 </details>
 <details id="regDuties"><summary>Teacher and class assignments</summary>
 <div class="periodRow"><label>Assignment<select id="dutyType"><option value="class">Class teacher</option><option value="subject">Subject teacher</option></select></label><label>Teacher<select id="dutyTeacher"></select></label></div>
-<div class="periodRow"><label>Class<select id="dutyClass"></select></label><label id="dutySubjectLabel">Subject<select id="dutySubject"></select></label></div>
+<div class="periodRow"><label>Class<select id="dutyClass"></select></label></div><div id="dutySubjectLabel"><div id="dutySubject"></div></div>
 <div class="periodRow"><label>From<input type="date" id="dutyStart"></label><label>Through<input type="date" id="dutyEnd"></label></div>
 <p>Blank dates cover the whole current session. The last day is included.</p>
 <button type="button" id="dutySave">Assign teacher</button>
@@ -576,7 +576,7 @@
 <script defer src="modules/calendar/controller.js?v=63bb823da1b8"></script>
 <script defer src="modules/accounts/controller.js?v=c2c4ad0c7973"></script>
 <script defer src="modules/excel/controller.js?v=602e23cb7bef"></script>
-<script defer src="modules/registry/controller.js?v=be91f1119c64"></script>
+<script defer src="modules/registry/controller.js?v=a1f0038fa1b2"></script>
 <script defer src="modules/queue/controller.js?v=044338690c27"></script>
 <script defer src="modules/score/controller.js?v=f980fdc7b0b4"></script>
 <script defer src="modules/attendance/controller.js?v=9b3de8d343cf"></script>

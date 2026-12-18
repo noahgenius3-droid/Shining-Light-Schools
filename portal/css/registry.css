@@ -29,3 +29,10 @@
 .sheetLocked{background:#dff4e6;color:#0e593c}
 .sheetOpen{background:#fff3cc;color:#744c00}
 #queueCards .sheetIssue{border-left:3px solid #ba6814;padding-left:9px;margin:10px 0 0;color:#7b4311}
+
+#registryPanel .linkPicker{margin:14px 0}
+#registryPanel .linkPicker>div{max-height:15rem;overflow:auto;border:1px solid #d5e5db;border-radius:10px;margin-top:6px}
+#registryPanel .linkPicker>div label:not([hidden]){display:flex;align-items:center;gap:10px;padding:10px;min-height:44px;margin:0;overflow-wrap:anywhere}
+#registryPanel .linkPicker>div label[hidden]{display:none}
+#registryPanel .linkPicker input[type=checkbox]{width:20px;height:20px;flex:none;margin:0;accent-color:#006b43}
+#registryPanel .linkPicker label:has(:checked){background:#def5e7}

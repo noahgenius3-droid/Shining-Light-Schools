@@ -70,8 +70,51 @@ const regTemplates={"students":{"headers":["admission","surname","firstName","mi
     el('regDept').disabled=regView.classes.find(c=>c.id===regValue('regClass'))?.section!=='Senior Secondary';
     if(el('regDept').disabled) el('regDept').value='';
   }
+  function checkedLinks(id){
+    return Array.from(el(id).querySelectorAll('input:checked'));
+  }
+  function linkPicker(id,title,items,empty){
+    const box=el(id);
+    box.replaceChildren();
+    box.className='linkPicker';
+    const heading=document.createElement('label'),search=document.createElement('input');
+    search.type='search';
+    search.placeholder=id==='regChild'?'Search name or admission number':'Search subjects';
+    heading.append(title,search);
+    const count=document.createElement('small'),list=document.createElement('div');
+    count.setAttribute('aria-live','polite');
+    box.append(heading,count,list);
+    const labels=items.map(item=>{
+      const row=document.createElement('label'),input=document.createElement('input');
+      input.type='checkbox';
+      input.value=item.id;
+      input.disabled=!!item.linked;
+      row.append(input,item.name+(item.linked?' · Already linked':''));
+      list.append(row);
+      return row;
+    });
+    function update(){
+      const term=search.value.trim().toLowerCase();
+      let matches=0;
+      for(const row of labels){
+        row.hidden=!row.textContent.toLowerCase().includes(term);
+        if(!row.hidden) matches++;
+      }
+      count.textContent=!items.length?empty:checkedLinks(id).length+' selected · '+matches+' shown';
+    }
+    search.oninput=list.onchange=update;
+    update();
+  }
+  function guardianChildren(){
+    const parent=regView.parents.find(p=>p.user===regValue('regParentAccount'));
+    const linked=new Set(parent?.links.map(l=>l.student)||[]);
+    linkPicker('regChild','Children *',regView.students.map(s=>({
+      id:s.admission,name:s.name+' · '+s.admission,linked:linked.has(s.id)
+    })),'Register students first.');
+  }
   function dutySubjects(){
-    regOption('dutySubject',regView.subjects.filter(s=>s.classes.includes(regValue('dutyClass'))),'Choose subject');
+    const cls=regValue('dutyClass');
+    linkPicker('dutySubject','Subjects *',regView.subjects.filter(s=>s.classes.includes(cls)),cls?'No subjects allocated to this class.':'Choose a class first.');
   }
   function dutyOptions(){
     const subject=regValue('dutyType')==='subject';
@@ -165,7 +208,7 @@ const regTemplates={"students":{"headers":["admission","surname","firstName","mi
     regOption('regTeacherAccount',v.staff.filter(u=>!v.teachers.some(t=>t.user===u.id))
       .map(u=>({id:u.id,name:u.name+' · '+u.id})),'Create a new account');
     regOption('regParentAccount',v.parents.map(p=>({id:p.user,name:p.name+' · '+p.user})),'Register a new guardian');
-    regOption('regChild',v.students.map(s=>({id:s.admission,name:s.name+' · '+s.admission})),'Choose child');
+    if(regKind==='parents') guardianChildren();
     regOption('dutyClass',v.classes,'Choose class');
     regIdentity();regDepartment();dutyOptions();renderDuties();renderRegister();
   }
@@ -220,7 +263,7 @@ const regTemplates={"students":{"headers":["admission","surname","firstName","mi
       populateRegistry();
       if(change?.action==='editStudent') el('regAdd').open=false;
       if(change){
-        const msg=change.bulk?reply.summary.length+' rows imported.':reply.summary[0]+' saved.';
+        const msg=change.bulk?reply.summary.length+' rows imported.':reply.summary.length>1?reply.summary.length+(change.action==='assign'?' subjects assigned.':' children linked.'):reply.summary[0]+' saved.';
         regMessage(msg+(reply.auditWarning?' Log unavailable.':'')+
           (change.action==='register'?' Issue any new codes under Accounts.':''));
         if(reply.dashboard && previousRevision===revision){
@@ -291,7 +334,9 @@ const regTemplates={"students":{"headers":["admission","surname","firstName","mi
     registerTimer=setTimeout(()=>getRegisterPage(0),350);
   };
   el('regClass').onchange=regDepartment;
-  el('regParentAccount').onchange=el('regTeacherAccount').onchange=regIdentity;
+  el('regTeacherAccount').onchange=regIdentity;
+  el('regParentAccount').onchange=()=>{regIdentity();guardianChildren()};
+  el('dutyTeacher').onchange=dutySubjects;
   el('dutyType').onchange=dutyOptions;
   el('dutyClass').onchange=dutySubjects;
   el('regSave').onclick=()=>{
@@ -303,7 +348,7 @@ const regTemplates={"students":{"headers":["admission","surname","firstName","mi
       department:v('regDept'),admission:v('regAdmission'),gender:v('regGender'),birthDate:v('regBirth'),
       admissionDate:v('regJoined'),address:v('regAddress')
     }:regKind==='teachers'?{...identity,staffNumber:v('regNumber'),employmentDate:v('regEmployment'),role:account?'':v('regRole')}:
-      {...identity,phone:account?'':v('regPhone'),admission:v('regChild'),relationship:v('regRelationship')};
+      {...identity,phone:account?'':v('regPhone'),relationship:v('regRelationship')};
     const label=id=>el(id).selectedOptions?.[0]?.textContent||v(id);
     if(editingPupil){
       const from=regView.classes.find(c=>c.id===editingPupil.classId);
@@ -314,16 +359,20 @@ const regTemplates={"students":{"headers":["admission","surname","firstName","mi
         return registryRequest({action:'editStudent',id:editingPupil.id,item});
       return;
     }
-    const message=regKind==='parents'?'Link '+(account?label('regParentAccount'):item.name)+' to '+label('regChild')+' as '+item.relationship+'?':
+    const children=checkedLinks('regChild');
+    if(regKind==='parents'&&!children.length) return regMessage('Select at least one child.');
+    const rows=regKind==='parents'?children.map(c=>({...item,admission:c.value})):[item];
+    const message=regKind==='parents'?'Link '+(account?label('regParentAccount'):item.name)+' to '+children.map(c=>c.parentNode.textContent).join(', ')+' as '+item.relationship+'?':
       regKind==='students'?'Register '+item.firstName+' '+item.surname+' in '+label('regClass')+'?':
       'Register '+(account?label('regTeacherAccount'):item.name)+(item.staffNumber.trim()?' with staff number '+item.staffNumber.trim():' and generate a staff number')+'?';
-    if(window.confirm(message)) return registryRequest({action:'register',rows:[item]});
+    if(window.confirm(message)) return registryRequest({action:'register',rows});
   };
   el('dutySave').onclick=()=>{
     const subject=regValue('dutyType')==='subject';
-    if(subject&&!regValue('dutySubject')) return regMessage('Select a subject allocated to this class.');
-    if(window.confirm('Save this assignment for '+regView.year+'?')) return registryRequest({action:'assign',
-      teacher:regValue('dutyTeacher'),classId:regValue('dutyClass'),subject:subject?regValue('dutySubject'):'',
+    const picks=checkedLinks('dutySubject');
+    if(subject&&!picks.length) return regMessage('Select a subject allocated to this class.');
+    if(window.confirm('Assign '+(subject?picks.map(c=>c.parentNode.textContent).join(', '):'class teacher')+' to '+el('dutyTeacher').selectedOptions[0].textContent+' for '+el('dutyClass').selectedOptions[0].textContent+' in '+regView.year+'?')) return registryRequest({action:'assign',
+      teacher:regValue('dutyTeacher'),classId:regValue('dutyClass'),subject:subject?(picks.length===1?picks[0].value:picks.map(c=>c.value)):'',
       start:regValue('dutyStart'),end:regValue('dutyEnd')});
   };
   el('regFile').onchange=resetBatch;
